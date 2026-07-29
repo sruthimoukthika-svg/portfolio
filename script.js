@@ -1,6 +1,30 @@
 // Current year in footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Theme toggle (initial theme is set by the inline script in <head>)
+const themeToggle = document.getElementById("themeToggle");
+if (themeToggle) {
+  const setLabel = () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  };
+  setLabel();
+  themeToggle.addEventListener("click", () => {
+    const next =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    setLabel();
+  });
+}
+
 // Sticky nav shadow on scroll
 const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
