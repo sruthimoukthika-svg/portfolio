@@ -25,6 +25,17 @@ if (themeToggle) {
   });
 }
 
+// Scroll to top for any #top link (works every time, even if hash is already #top)
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll('a[href="#top"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    // Clear the hash without adding a jump/history entry
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  });
+});
+
 // Sticky nav shadow on scroll
 const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
